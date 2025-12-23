@@ -1,0 +1,7 @@
+Deep Dive on Application Modernization Services: https://amazon.webex.com/webappng/sites/amazon/webinar/webinarSeries/register/6d2cf218cba0488dac05860f26dc382b
+2.    Hands on Workshop for ECS: 
+https://amazon.webex.com/webappng/sites/amazon/webinar/webinarSeries/register/8a54f2e09929481a92a9a445cb7412ac
+3.    Hands on Workshop for EKS: 
+https://amazon.webex.com/webappng/sites/amazon/webinar/webinarSeries/register/e59ef2ea98ce4b08bc962346a228d9aa
+4.    Best Practices for ECS and EKS: 
+https://amazon.webex.com/webappng/sites/amazon/webinar/webinarSeries/register/53bdd87fdeaa47cfbaac664bcdcb8e48

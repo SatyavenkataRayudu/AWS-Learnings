@@ -1,0 +1,2 @@
+https://catalog.us-east-1.prod.workshops.aws/event/dashboard/en-US/workshop/setup/workshop-studio/setup
+https://catalog.workshops.aws/containers/en-US/setup

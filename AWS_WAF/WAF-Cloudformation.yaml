@@ -1,0 +1,201 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'CloudFormation template for WAFv2 Web ACL with managed rule groups'
+
+Parameters:
+  LoadBalancerArn:
+    Type: String
+    Description: ARN of the Application Load Balancer to associate with this WAF Web ACL
+    Default: ''
+  
+  Region:
+    Type: String
+    Description: Select the region for deploying the WAF Web ACL
+    Default: ap-southeast-1
+    AllowedValues:
+      - ap-south-1
+      - ap-northeast-1
+      - ap-northeast-2
+      - ap-northeast-3
+      - ap-southeast-1
+      - ap-southeast-2
+      - ap-southeast-3
+      - ap-east-1
+      - us-east-1
+      - us-east-2
+      - us-west-1
+      - us-west-2
+      - eu-west-1
+      - eu-west-2
+      - eu-west-3
+      - eu-central-1
+      - eu-north-1
+      - sa-east-1
+      - ca-central-1
+      - me-south-1
+      - af-south-1
+    ConstraintDescription: Must be a valid AWS region code
+
+  WebACLName:
+    Type: String
+    Description: Name for the WAF Web ACL
+    Default: GivethenameWebACL
+    MinLength: 1
+    MaxLength: 128
+    ConstraintDescription: Web ACL name must be between 1 and 128 characters
+
+  CloudWatchMetricName:
+    Type: String
+    Description: CloudWatch metric name for the WAF Web ACL
+    Default: GivethenameMetric
+    MinLength: 1
+    MaxLength: 128
+    ConstraintDescription: Metric name must be between 1 and 128 characters
+
+Metadata:
+  AWS::CloudFormation::Interface:
+    ParameterGroups:
+      - Label:
+          default: "Web ACL Configuration"
+        Parameters:
+          - WebACLName
+          - CloudWatchMetricName
+      - Label:
+          default: "Deployment Configuration"
+        Parameters:
+          - Region
+      - Label:
+          default: "Application Load Balancer Association (Optional)"
+        Parameters:
+          - LoadBalancerArn
+    ParameterLabels:
+      LoadBalancerArn:
+        default: "Application Load Balancer ARN"
+      Region:
+        default: "AWS Region"
+      WebACLName:
+        default: "Web ACL Name"
+      CloudWatchMetricName:
+        default: "CloudWatch Metric Name"
+
+Resources:
+  TestWAFWebACL:
+    Type: AWS::WAFv2::WebACL
+    Properties:
+      Name: !Ref WebACLName
+      Description: WAF Web ACL for Application Load Balancer with managed rule groups
+      Scope: REGIONAL
+      DefaultAction:
+        Allow: {}
+      VisibilityConfig:
+        SampledRequestsEnabled: true
+        CloudWatchMetricsEnabled: true
+        MetricName: !Ref CloudWatchMetricName
+      Rules:
+        - Name: AWSManagedRulesAdminProtectionRuleSet
+          Priority: 0
+          OverrideAction:
+            None: {}
+          Statement:
+            ManagedRuleGroupStatement:
+              VendorName: AWS
+              Name: AWSManagedRulesAdminProtectionRuleSet
+          VisibilityConfig:
+            SampledRequestsEnabled: true
+            CloudWatchMetricsEnabled: true
+            MetricName: AWSManagedRulesAdminProtectionRuleSet
+        - Name: AWSManagedRulesAmazonIpReputationList
+          Priority: 1
+          OverrideAction:
+            None: {}
+          Statement:
+            ManagedRuleGroupStatement:
+              VendorName: AWS
+              Name: AWSManagedRulesAmazonIpReputationList
+          VisibilityConfig:
+            SampledRequestsEnabled: true
+            CloudWatchMetricsEnabled: true
+            MetricName: AWSManagedRulesAmazonIpReputationList
+        - Name: AWS-AWSManagedRulesAnonymousIpList
+          Priority: 2
+          OverrideAction:
+            None: {}
+          Statement:
+            ManagedRuleGroupStatement:
+              VendorName: AWS
+              Name: AWSManagedRulesAnonymousIpList
+          VisibilityConfig:
+            SampledRequestsEnabled: true
+            CloudWatchMetricsEnabled: true
+            MetricName: AWS-AWSManagedRulesAnonymousIpList
+        - Name: AWSManagedRulesCommonRuleSet
+          Priority: 3
+          OverrideAction:
+            None: {}
+          Statement:
+            ManagedRuleGroupStatement:
+              VendorName: AWS
+              Name: AWSManagedRulesCommonRuleSet
+          VisibilityConfig:
+            SampledRequestsEnabled: true
+            CloudWatchMetricsEnabled: true
+            MetricName: AWSManagedRulesCommonRuleSet
+        - Name: AWSManagedRulesKnownBadInputsRuleSet
+          Priority: 4
+          OverrideAction:
+            None: {}
+          Statement:
+            ManagedRuleGroupStatement:
+              VendorName: AWS
+              Name: AWSManagedRulesKnownBadInputsRuleSet
+          VisibilityConfig:
+            SampledRequestsEnabled: true
+            CloudWatchMetricsEnabled: true
+            MetricName: AWSManagedRulesKnownBadInputsRuleSet
+        - Name: AWSManagedRulesSQLiRuleSet
+          Priority: 5
+          OverrideAction:
+            None: {}
+          Statement:
+            ManagedRuleGroupStatement:
+              VendorName: AWS
+              Name: AWSManagedRulesSQLiRuleSet
+          VisibilityConfig:
+            SampledRequestsEnabled: true
+            CloudWatchMetricsEnabled: true
+            MetricName: AWSManagedRulesSQLiRuleSet
+        - Name: AWS-AWSManagedRulesWindowsRuleSet
+          Priority: 6
+          OverrideAction:
+            None: {}
+          Statement:
+            ManagedRuleGroupStatement:
+              VendorName: AWS
+              Name: AWSManagedRulesWindowsRuleSet
+          VisibilityConfig:
+            SampledRequestsEnabled: true
+            CloudWatchMetricsEnabled: true
+            MetricName: AWS-AWSManagedRulesWindowsRuleSet
+
+  WebACLAssociation:
+    Type: AWS::WAFv2::WebACLAssociation
+    Condition: HasLoadBalancer
+    Properties:
+      ResourceArn: !Ref LoadBalancerArn
+      WebACLArn: !GetAtt TestWAFWebACL.Arn
+
+Conditions:
+  HasLoadBalancer: !Not [!Equals [!Ref LoadBalancerArn, '']]
+
+Outputs:
+  WebACLArn:
+    Description: ARN of the created WAF Web ACL
+    Value: !GetAtt TestWAFWebACL.Arn
+  WebACLId:
+    Description: ID of the created WAF Web ACL
+    Value: !GetAtt TestWAFWebACL.Id
+  DeployedRegion:
+    Description: The region where the WAF Web ACL was deployed
+    Value: !Ref Region
+  WebACLName:
+    Description: Name of the created WAF Web ACL
+    Value: !Ref WebACLName

@@ -1,0 +1,19 @@
+https://catalog.prod.workshops.aws/event/dashboard/en-US
+Access Code: 4a25-0dcdd4-ef
+
+https://docs.aws.amazon.com/AmazonECS/latest/APIReference/API_ContainerDependency.html
+
+
+dCENFcqucLJvugIUNW3GFJeNAkcxLRn2
+https://d3dn5uvhv1nuep.cloudfront.net
+
+
+https://catalog.workshops.aws/ecs-immersion-day/en-US/20-introduction/100-start-with-event 
+4a25-0dcdd4-ef
+
+
+EKS
+Workshop : https://catalog.us-east-1.prod.workshops.aws/join?access-code=e99f-07310c-79
+Access Code : e99f-07310c-79
+
+https://catalog.us-east-1.prod.workshops.aws/join?access-code=e99f-07310c-79

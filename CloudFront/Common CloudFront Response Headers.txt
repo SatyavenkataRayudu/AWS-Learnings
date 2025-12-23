@@ -1,0 +1,8 @@
+| Header                 | Description |
+|--------                |-------------|
+| **X-Amz-Cf-Pop**       | Identifies the **CloudFront edge location** that served the request. Example: `BLR50-C1` (Bangalore). |
+| **X-Amz-Cf-Id**        | A unique ID for the CloudFront request — useful for **debugging** or tracing specific requests. |
+| **Via**                | Shows intermediate proxies/CDNs that handled the request. CloudFront adds itself here (e.g., `1.1 d123.cloudfront.net`). |
+| **X-Cache**   | Shows **whether the response was served from cache**. Values: `Hit from cloudfront`, `Miss from cloudfront`, `Error from cloudfront`, etc. |
+| **Age**                |Time in seconds the response has been in CloudFront's cache (only present for cached responses). |
+| **X-Amzn-Trace-Id**    | Used in some setups to trace requests through AWS services (more common with AWS ALB/API Gateway/Lambda). |

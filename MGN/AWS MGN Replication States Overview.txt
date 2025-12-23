@@ -1,0 +1,237 @@
+These states represent the lifecycle of a source server in AWS MGN.
+
+1. Not ready
+What it means: This is the initial state after you've installed the MGN agent but replication hasn't started or has fundamental configuration issues.
+
+Technical Details:
+
+MGN agent is installed but not properly configured
+
+Replication settings are incomplete
+
+Network connectivity issues to AWS
+
+Missing IAM permissions
+
+What you should do:
+
+✅ Verify agent installation: Check if the MGN agent service is running on the source server
+
+✅ Check replication settings: Ensure you've configured replication settings in AWS MGN console
+
+✅ Validate network connectivity: Confirm the server can reach AWS endpoints (especially MGN service endpoints)
+
+✅ Verify IAM role permissions: Ensure the replication settings have correct IAM role
+
+✅ Check firewall rules: Ensure outbound traffic to AWS is allowed on required ports
+
+Command to check on source server (Windows):
+
+cmd
+sc query aws-replication-agent
+Command to check on source server (Linux):
+
+bash
+systemctl status aws-replication-agent
+2. Ready for testing
+What it means: Initial replication is complete! The source server's data is fully synchronized with AWS, and a launch template is ready.
+
+Technical Details:
+
+All disks from source server are replicated to AWS (first full sync completed)
+
+Continuous replication is active (tracking changes)
+
+EC2 launch template is automatically created
+
+EBS volumes are created in AWS with replicated data
+
+What you should do:
+
+✅ Validate replication: Check replication lag and data consistency in MGN console
+
+✅ Review launch settings: Verify the automatically generated launch template (instance type, subnet, security groups)
+
+✅ Plan testing strategy: Decide how you'll test the launched instance
+
+✅ Prepare test network: Ensure you have isolated VPC/subnet for testing
+
+✅ Document baseline: Note the source server's configuration for comparison
+
+Important: The source server continues normal operations during this phase. Replication is ongoing.
+
+3. Test in progress
+What it means: You've launched a test instance in AWS to validate the migration.
+
+Technical Details:
+
+MGN creates an EC2 instance from the replicated data
+
+Test instance runs in an isolated manner (doesn't affect source server)
+
+Source server continues replication of ongoing changes
+
+Test instance has network isolation to prevent conflicts
+
+What you should do:
+
+✅ Launch test instance: Use "Test launched instance" in MGN console
+
+✅ Validate functionality: Test applications, services, and connectivity
+
+✅ Check data consistency: Verify files, databases, and configurations
+
+✅ Performance testing: Ensure the instance performs as expected
+
+✅ Document issues: Note any problems that need resolution
+
+✅ Terminate test instance: After testing, clean up the test instance
+
+Critical testing steps:
+
+Application functionality
+
+User access and permissions
+
+Network connectivity
+
+Data integrity verification
+
+Performance benchmarks
+
+4. Ready for cutover
+What it means: Testing is successful and you're ready to migrate the server to production.
+
+Technical Details:
+
+Final data synchronization is ready
+
+Cutover instance will be the production version
+
+All recent changes from source are replicated
+
+MGN is prepared for the final cutover process
+
+What you should do:
+
+✅ Schedule maintenance window: Plan downtime with stakeholders
+
+✅ Prepare cutover plan: Document step-by-step cutover procedure
+
+✅ Backup source server: Take final backup before cutover
+
+✅ Communicate downtime: Notify users about maintenance
+
+✅ Prepare rollback plan: Have a contingency plan if issues occur
+
+✅ Verify AWS resources: Confirm target subnet, security groups, IP settings
+
+Pre-cutover checklist:
+
+Applications ready for shutdown
+
+Users notified of downtime
+
+Data consistency verified
+
+DNS changes prepared
+
+Monitoring configured for target instance
+
+5. Cutover in progress
+What it means: The actual migration is happening. This is when you initiate the cutover launch.
+
+Technical Details:
+
+MGN performs final synchronization
+
+Source server should be shutdown or applications stopped
+
+EC2 instance is launched in AWS
+
+Final data delta is applied
+
+Source server replication is stopped
+
+What you should do:
+
+✅ Stop applications/services: Gracefully stop applications on source server
+
+✅ Initiate cutover: Click "Launch cutover instance" in MGN console
+
+✅ Monitor progress: Watch the launch process in AWS console
+
+✅ Validate cutover instance: Once launched, verify the new EC2 instance
+
+✅ Update DNS: Point production DNS to the new instance
+
+✅ Decommission source: After successful validation (but wait for confirmation)
+
+Cutover steps:
+
+Stop applications on source server
+
+Initiate cutover in MGN console
+
+Wait for instance to launch (typically 10-30 minutes)
+
+Verify instance health and functionality
+
+Update network routing/DNS
+
+6. Cutover complete
+What it means: Migration is successfully completed. The AWS instance is now your production server.
+
+Technical Details:
+
+Source server is no longer being replicated
+
+AWS EC2 instance is now the production server
+
+MGN agent on source server can be uninstalled
+
+Replication resources are cleaned up
+
+What you should do:
+
+✅ Final validation: Comprehensive testing of the production instance
+
+✅ Monitor performance: Watch CloudWatch metrics and application logs
+
+✅ Update documentation: Document the new environment
+
+✅ Uninstall MGN agent: Remove agent from source server
+
+✅ Clean up resources: Remove test instances and unused volumes
+
+✅ Archive source server: Decommission or repurpose the source server
+
+Post-cutover tasks:
+
+Configure backups for the new EC2 instance
+
+Set up monitoring and alerting
+
+Update CMDB and documentation
+
+Perform disaster recovery testing
+
+Optimize AWS resources (right-sizing)
+
+MGN Agent Installation Process Summary
+When installing MGN agent on on-premises server:
+
+Install agent → State: "Not ready"
+
+Configure replication settings → State: "Ready for testing" (after initial sync)
+
+Test launched instance → State: "Test in progress"
+
+Successful testing → State: "Ready for cutover"
+
+Initiate production migration → State: "Cutover in progress"
+
+Migration complete → State: "Cutover complete"
+
+The key success factor is thorough testing at the "Ready for testing" stage and proper planning before cutover. Each state represents a milestone in your migration journey.
+

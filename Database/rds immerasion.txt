@@ -1,0 +1,6 @@
+https://catalog.us-east-1.prod.workshops.aws/event/dashboard/en-US/workshop/2-foundation/lab1
+https://catalog.us-east-1.prod.workshops.aws/event/dashboard/en-US/workshop/2-foundation/lab4
+https://us-east-2.console.aws.amazon.com/rds/home?region=us-east-2#databases:
+https://aws.amazon.com/blogs/database/automate-high-availability-setup-in-amazon-rds-custom-for-oracle/
+
+914071346824

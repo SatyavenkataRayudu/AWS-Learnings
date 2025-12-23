@@ -1,0 +1,4 @@
+https://aws.amazon.com/emr/
+https://catalog.us-east-1.prod.workshops.aws/workshops/c86bd131-f6bf-4e8f-b798-58fd450d3c44/en-US
+6016-0558b2-f4
+https://catalog.us-east-1.prod.workshops.aws/event/dashboard/en-US

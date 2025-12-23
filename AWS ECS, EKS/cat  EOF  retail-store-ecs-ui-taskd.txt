@@ -1,0 +1,56 @@
+cat << EOF > retail-store-ecs-ui-taskdef.json
+{
+    "family": "retail-store-ecs-ui",
+    "networkMode": "awsvpc",
+    "requiresCompatibilities": [
+        "FARGATE"
+    ],
+    "cpu": "1024",
+    "memory": "2048",
+    "runtimePlatform": {
+        "cpuArchitecture": "X86_64",
+        "operatingSystemFamily": "LINUX"
+    },
+    "containerDefinitions": [
+        {
+            "name": "application",
+            "image": "public.ecr.aws/aws-containers/retail-store-sample-ui:0.7.0",
+            "portMappings": [
+                {
+                    "name": "application",
+                    "containerPort": 8080,
+                    "hostPort": 8080,
+                    "protocol": "tcp",
+                    "appProtocol": "http"
+                }
+            ],
+            "essential": true,
+            "linuxParameters": {
+                "initProcessEnabled": true
+            },
+            "healthCheck": {
+                "command": [
+                    "CMD-SHELL",
+                    "curl -f http://localhost:8080/actuator/health || exit 1"
+                ],
+                "interval": 10,
+                "timeout": 5,
+                "retries": 3,
+                "startPeriod": 60
+            },
+            "logConfiguration": {
+                "logDriver": "awslogs",
+                "options": {
+                    "awslogs-group": "retail-store-ecs-tasks",
+                    "awslogs-region": "us-west-2",
+                    "awslogs-stream-prefix": "ui-service"
+                }
+            }
+        }
+    ],
+    "executionRoleArn": "arn:aws:iam::789677332297:role/retailStoreEcsTaskExecutionRole",
+    "taskRoleArn": "arn:aws:iam::789677332297:role/retailStoreEcsTaskRole"
+}
+EOF
+
+aws ecs register-task-definition --cli-input-json file://retail-store-ecs-ui-taskdef.json

@@ -1,0 +1,6 @@
+Disaster recovery is the process of getting things back to normal after something bad happens
+
+https://catalog.workshops.aws/networking/en-US/foundational/on-premises/create-vpn
+https://catalog.workshops.aws/networking/en-US/foundational/on-premises/hybrid-dns
+
+https://learn.deeplearning.ai/courses/ai-python-for-beginners/lesson/1/introduction

@@ -1,0 +1,26 @@
+import boto3
+
+def lambda_handler(event, context):
+    s3 = boto3.client('s3')
+    
+    source_bucket = 'aws-cloudtrail-logs-970547338216-ec365f0c'
+    source_prefix = 'AWSLogs/'
+    destination_bucket = 'ddewfwef'
+    destination_prefix = 'test/'
+
+    paginator = s3.get_paginator('list_objects_v2')
+    for page in paginator.paginate(Bucket=source_bucket, Prefix=source_prefix):
+        for obj in page.get('Contents', []):
+            source_key = obj['Key']
+            destination_key = destination_prefix + source_key[len(source_prefix):]
+            
+            s3.copy_object(
+                Bucket=destination_bucket,
+                CopySource={'Bucket': source_bucket, 'Key': source_key},
+                Key=destination_key
+            )
+
+    return {
+        'statusCode': 200,
+        'body': 'Sync completed successfully'
+    }

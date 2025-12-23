@@ -1,0 +1,6 @@
+https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/babelfish-architecture.html
+https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/babelfish-understanding-overview-howitworks.html
+https://aws.amazon.com/blogs/aws/goodbye-microsoft-sql-server-hello-babelfish/
+https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/babelfish.html
+https://aws.amazon.com/rds/aurora/babelfish/
+https://catalog.workshops.aws/event/dashboard/en-US

@@ -1,0 +1,16 @@
+ Aurora MySQL DB 
+https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Install-CloudWatch-Agent.html
+
+https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraMySQL.Integrating.CloudWatch.html
+
+https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/viewing_metrics_with_cloudwatch.html
+
+https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-java-filters.html
+
+https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-java-sqlclients.html
+
+Regional endpoint in the same Region as your S3 bucket.https://aws.amazon.com/premiumsupport/knowledge-center/s3-http-307-response/
+
+https://docs.aws.amazon.com/wellarchitected/latest/serverless-applications-lens/capacity.html
+
+https://docs.aws.amazon.com/documentdb/latest/developerguide/connect-from-outside-a-vpc.html

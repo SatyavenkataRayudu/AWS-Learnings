@@ -1,0 +1,16 @@
+https://aws.amazon.com/ec2/instance-types/m6i/
+
+https://catalog.us-east-1.prod.workshops.aws/event/dashboard/en-US/workshop/lab0/1-signin-ee
+https://catalog.workshops.aws/rds-sqlserver/en-US/lab0/1-signin-ee
+https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/custom-cev-sqlserver.preparing.html#custom-cev-sqlserver.preparing.VersionSupport
+
+2cd6-08bdde-dc
+
+DomainAdminPassword:Amazon1!
+89J1WIE8q$?CfsXaVf3e.m6COb0w%lC$
+?QrL!Pr7eeZI8pR(pZ&aCjdwlsvrExGx
+
+
+https://dashboard.eventengine.run/login
+https://catalog.us-east-1.prod.workshops.aws/workshops/77bdff4f-2d9e-4d68-99ba-248ea95b3aca/en-US/sqlserver-sqlserver
+https://aws.amazon.com/blogs/database/use-cross-region-read-replicas-with-amazon-relational-database-service-for-sql-server/

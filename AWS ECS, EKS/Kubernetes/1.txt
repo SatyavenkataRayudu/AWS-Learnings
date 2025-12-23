@@ -1,0 +1,6 @@
+https://learn.kodekloud.com/courses/udemy-labs-online-kubernetes-lab-for-beginners-hands-on
+https://kodekloud.com/pages/community
+https://kubernetes.io/docs/concepts/workloads/pods/
+https://kubernetes.io/docs/concepts/
+https://identity.kodekloud.com/sign-in?utm_source=udemy&utm_medium=labs&utm_campaign=kubernetes
+https://uklabs.kodekloud.com/topic/labs-pods-with-yaml-2/

@@ -1,0 +1,18 @@
+cat << EOF > ecs-exec-command-policy.json
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Action": [
+                "ecs:ExecuteCommand",
+                "ecs:DescribeTasks"
+            ],
+            "Resource": [
+                "arn:aws:ecs:us-west-2:789677332297:task/retail-store-ecs-cluster/*",
+                "arn:aws:ecs:us-west-2:789677332297:cluster/*"
+            ]
+        }
+    ]
+}
+EOF

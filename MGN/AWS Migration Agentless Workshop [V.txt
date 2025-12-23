@@ -1,0 +1,19 @@
+AWS Migration Agentless Workshop [VMware Modernization]
+Migrating SQL Server to Amazon RDS SQL Server with Database Migration Service (DMS) Workshop [Move to Managed Data]
+AWS DB Modernization - Oracle to Aurora PostgreSQL Work
+MAP 2.0 Tagging
+AWS Babelfish & Modernization Project Effort Estimation Immersion Day [Move to Open Source]
+AWS PartnerCast - Layering AWS Security Services to automate incident response (Technical)
+AWS PartnerCast - Data protection in cloud (Technical)
+Leveraging Secure Landing Zone to accelerate migrations (Technical)
+
+Brief updates on the current status of ongoing projects.
+Review of critical upcoming project deadlines.
+Discussion on actions and planning the next steps.
+
+
+
+
+
+
+
